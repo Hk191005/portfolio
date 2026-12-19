@@ -1,0 +1,298 @@
+.visual {
+  min-width: 0;
+  position: relative;
+}
+.shot {
+  width: 100%;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px #242e261c;
+  background: white;
+}
+.shot img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1.46;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shot span {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  background: #111513dc;
+  color: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.shot:hover img {
+  transform: scale(1.045);
+}
+.visual .demo {
+  font-weight: 550;
+  padding: 12px 0 0;
+  color: var(--forest);
+}
+.visual dialog {
+  border: none;
+  background: #171e19;
+  color: white;
+  border-radius: 20px;
+  padding: 0;
+  max-width: 94vw;
+  max-height: 94dvh;
+}
+.visual dialog[open] {
+  animation: arrive 0.3s ease-out;
+}
+.visual dialog img {
+  width: auto;
+  max-width: 94vw;
+  max-height: 80dvh;
+  display: block;
+}
+.visual dialog .row {
+  padding: 6px 16px;
+}
+.visual dialog::backdrop {
+  background: #07110cea;
+}
+#contact {
+  display: grid;
+  grid-template-columns: 43% 51%;
+  align-items: center;
+  justify-content: space-between;
+}
+#contact .email {
+  font-size: clamp(20px, 2.55vw, 37px);
+}
+#contact .actions {
+  gap: 14px;
+  margin-top: 20px;
+}
+.reach > small {
+  display: block;
+  min-height: 20px;
+  color: var(--accent);
+}
+.flight {
+  width: 54%;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.route {
+  animation: trail 2.5s linear infinite;
+}
+.plane {
+  animation: fly 4s ease-in-out infinite;
+}
+@keyframes trail {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+@keyframes fly {
+  50% {
+    transform: translate(6px, -4px);
+  }
+}
+.compose {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: clamp(22px, 3vw, 44px);
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg));
+  min-width: 0;
+}
+.compose fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.compose legend {
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  font-weight: 550;
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 16px 0 25px;
+}
+.topics button {
+  padding: 8px 16px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+}
+.topics button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 14px;
+}
+.compose label {
+  display: block;
+  font-size: 15px;
+  min-width: 0;
+}
+.compose input,
+.compose textarea {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+  margin: 7px 0 20px;
+  resize: vertical;
+}
+.compose :is(input, textarea)::placeholder {
+  color: var(--mute);
+  opacity: 0.84;
+}
+.compose .row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.compose output {
+  display: block;
+  font-size: 14px;
+  margin-top: 13px;
+  color: var(--mute);
+}
+.compose small {
+  color: var(--mute);
+}
+.compose .btn:hover svg {
+  transform: translate(3px, -3px);
+}
+.btn svg,
+.textlink svg {
+  transition: transform 0.3s;
+}
+.btn:hover svg,
+.textlink:hover svg {
+  transform: translateX(4px);
+}
+nav a {
+  position: relative;
+}
+nav a:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+nav a:hover:after,
+nav a:focus-visible:after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.entered {
+    animation: lift 0.72s cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
+  }
+  .intro > * {
+    animation: lift 0.75s cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
+  }
+  .intro h1 {
+    animation-delay: 0.08s;
+  }
+  .intro h2 {
+    animation-delay: 0.16s;
+  }
+  .intro p {
+    animation-delay: 0.24s;
+  }
+  .intro .actions {
+    animation-delay: 0.32s;
+  }
+  .arch:before,
+  .arch:after {
+    animation: ripple 5s ease-in-out infinite alternate;
+  }
+  .arch:after {
+    animation-delay: -2.5s;
+  }
+  figcaption {
+    animation: float 5s ease-in-out infinite;
+  }
+  .record {
+    animation: arrive 0.3s ease-out;
+  }
+  @keyframes lift {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes ripple {
+    to {
+      transform: scale(1.04);
+      opacity: 0.38;
+    }
+  }
+}
+@media (max-width: 970px) {
+  #contact {
+    grid-template-columns: 41% 55%;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .topics button {
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 760px) {
+  #contact {
+    grid-template-columns: 100%;
+    gap: 36px;
+  }
+  .flight {
+    max-width: 185px;
+  }
+  .compose {
+    padding: 20px;
+  }
+  .topics button {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  .compose .btn {
+    font-size: 15px;
+    padding: 12px 16px;
+  }
+  .visual .shot {
+    border-radius: 16px;
+  }
+  .reach .actions {
+    flex-wrap: wrap;
+  }
+  .visual dialog .row {
+    font-size: 14px;
+  }
+}

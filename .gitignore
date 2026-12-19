@@ -6,3 +6,8 @@ dist-ssr
 .env.*
 .DS_Store
 *.log
+
+.netlify
+.taste-skill
+.local-data/
+/public/*.pdf

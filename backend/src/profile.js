@@ -1,1 +1,0 @@
-export const initial={role:"Portfolio preview",summary:"This deployment uses sample content. Use test messages only.",first:"Dashboard",second:"Catalogue",experience:"Internship",previous:"Web development",skills:"Frontend|Backend|Data|Tools",available:true,accent:"sage"}

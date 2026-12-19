@@ -1,21 +1,36 @@
 [build]
-  command = "npm run build"
+  command = "npm test && npm run build"
   publish = "dist"
-
+[build.environment]
+  NODE_VERSION = "24"
+[functions]
+  node_bundler = "esbuild"
 [[redirects]]
-  from = "/*"
+  from = "/admin"
   to = "/index.html"
   status = 200
-
-[context.deploy-preview]
-  command = "cd backend && npm ci && npm test && npm run build"
-  publish = "backend/dist"
-  functions = "backend/netlify/functions"
-[context.deploy-preview.environment]
-  NODE_VERSION = "24"
-
+[[redirects]]
+  from = "/project/*"
+  to = "/#work"
+  status = 302
 [[headers]]
-  for = "/api/portfolio"
+  for = "/*"
   [headers.values]
-    Cache-Control = "no-store"
+    Content-Security-Policy = "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; connect-src 'self' blob:; img-src 'self' data:; script-src 'self'"
+    X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
+[[redirects]]
+  from = "/resume"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/Harikanth_SS_Resume.pdf"
+  to = "/resume"
+  status = 302

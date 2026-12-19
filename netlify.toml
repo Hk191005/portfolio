@@ -6,3 +6,16 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[context.deploy-preview]
+  command = "cd backend && npm ci && npm test && npm run build"
+  publish = "backend/dist"
+  functions = "backend/netlify/functions"
+[context.deploy-preview.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/api/portfolio"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
